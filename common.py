@@ -281,3 +281,80 @@ def run_page(title, icon, tab, need, height_fn):
     if st.button("🔄 Refresh data"):
         st.cache_data.clear()
         st.rerun()
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# RECORD LIST pages – show a Zoho report the way staff see it in Zoho:
+# one row per entry, same columns, newest first.
+# ════════════════════════════════════════════════════════════════════════════
+import html as _html
+
+
+def page_start(title, icon):
+    """Page header + password + date controls. Returns (date_from, date_to) or None."""
+    st.set_page_config(page_title=f"Singhani – {title}", page_icon=icon, layout="wide")
+    st.markdown("""<style>
+      #MainMenu, footer, header {visibility:hidden}
+      .block-container {padding:0.8rem 0.6rem 0.5rem; max-width:1500px}
+      div[data-testid="stDateInput"] {max-width:260px}
+    </style>""", unsafe_allow_html=True)
+    st.markdown(f"<div style='font-size:1.25rem;font-weight:800;color:#111827'>{icon} Singhani Finishers – {title}</div>",
+                unsafe_allow_html=True)
+    if not _check_password():
+        return None
+    today = (datetime.utcnow() + timedelta(hours=5, minutes=30)).date()
+    c1, c2 = st.columns([1, 2])
+    with c1:
+        sel = st.date_input("Date", value=today - timedelta(days=1), max_value=today, format="DD/MM/YYYY")
+    with c2:
+        mode = st.radio("Show", ["Only this date", "1st of month to this date"], horizontal=True)
+    d_from = sel if mode == "Only this date" else sel.replace(day=1)
+    return d_from, sel
+
+
+def show_records(title, columns, rows, total_cols=(), height=None):
+    """columns: list of (heading, key, kind) – kind: 'text' | 'num0' | 'num2' | 'date'
+    rows: list of dicts. A search box filters rows on the page."""
+    css = TEMPLATE.read_text(encoding="utf-8")
+    css = css[css.index("<style>"):css.index("</style>") + 8]
+    payload = json.dumps({"cols": columns, "rows": rows, "tot": list(total_cols), "title": title})
+    page = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">{css}
+<style>
+ .wrap{{padding:4px 2px}}
+ .bar{{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}}
+ .bar input{{flex:1 1 220px;padding:9px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:.9rem}}
+ .bar .cnt{{font-size:.8rem;color:#6b7280;font-weight:600}}
+ .rec td{{font-size:12px}} .rec th{{font-size:11.5px}}
+ .rec td.t{{text-align:left;font-family:inherit}}
+ .rec td:nth-child(2),.rec th:nth-child(2){{position:sticky;left:42px;z-index:2}}
+ .rec td:nth-child(2){{background:#fff;font-weight:700}}
+ .rec tr:nth-child(even) td:nth-child(2){{background:#f8faff}}
+ .rec th:nth-child(2),.rec tr.tot td:nth-child(2){{background:#1e3a5f}}
+ .rec td:first-child,.rec th:first-child{{min-width:42px;max-width:42px}}
+</style></head><body><div class="wrap">
+<div class="band">{_html.escape(title)}</div>
+<div class="bar"><input id="q" placeholder="Search lot, party, quality, shade, machine…"><span class="cnt" id="cnt"></span></div>
+<div id="box"></div><a class="dl" id="dl" download="{re.sub(r'[^A-Za-z0-9]+', '_', title)}.csv" href="#">⬇️ Download as Excel</a>
+</div><script>
+const P={payload};
+const fmt=(k,v)=>{{ if(v===null||v===undefined||v==='') return '';
+  if(k==='num0') return Number(v).toLocaleString('en-IN',{{maximumFractionDigits:0}});
+  if(k==='num2') return Number(v).toLocaleString('en-IN',{{minimumFractionDigits:2,maximumFractionDigits:2}});
+  return String(v); }};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]);
+function draw(){{
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const R=P.rows.filter(r=>!q||P.cols.some(c=>String(r[c[1]]??'').toLowerCase().includes(q)));
+  let h='<tr><th>#</th>'+P.cols.map(c=>`<th>${{esc(c[0])}}</th>`).join('')+'</tr>';
+  R.forEach((r,i)=>{{ h+=`<tr><td>${{i+1}}</td>`+P.cols.map(c=>`<td class="${{c[2]==='text'||c[2]==='date'?'t':''}}">${{esc(fmt(c[2],r[c[1]]))}}</td>`).join('')+'</tr>'; }});
+  if(P.tot.length&&R.length) h+='<tr class="tot"><td></td>'+P.cols.map((c,i)=>i===0?`<td class="t">Total</td>`:`<td>${{P.tot.includes(c[1])?fmt(c[2],R.reduce((s,r)=>s+(Number(r[c[1]])||0),0)):''}}</td>`).join('')+'</tr>';
+  document.getElementById('box').innerHTML=R.length?`<div class="tw rec"><table id="tb">${{h}}</table></div>`:'<div class="note warn">No entries for this date.</div>';
+  document.getElementById('cnt').textContent=R.length+' entries';
+  const csv=[['#'].concat(P.cols.map(c=>c[0]))].concat(R.map((r,i)=>[i+1].concat(P.cols.map(c=>r[c[1]]??''))))
+     .map(a=>a.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\\r\\n');
+  document.getElementById('dl').href='data:text/csv;charset=utf-8,'+encodeURIComponent('\\ufeff'+csv);
+}}
+document.getElementById('q').oninput=draw; draw();
+</script></body></html>"""
+    components.html(page, height=height or min(260 + 38 * max(len(rows), 1), 4000), scrolling=True)
