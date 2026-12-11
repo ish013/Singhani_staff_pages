@@ -114,13 +114,8 @@ def page_start(title, icon):
     if not _check_password():
         return None
     today = (datetime.utcnow() + timedelta(hours=5, minutes=30)).date()
-    c1, c2 = st.columns([1, 2])
-    with c1:
-        sel = st.date_input("Date", value=today - timedelta(days=1), max_value=today, format="DD/MM/YYYY")
-    with c2:
-        mode = st.radio("Show", ["Only this date", "1st of month to this date"], horizontal=True)
-    d_from = sel if mode == "Only this date" else sel.replace(day=1)
-    return d_from, sel
+    sel = st.date_input("Date", value=today - timedelta(days=1), max_value=today, format="DD/MM/YYYY")
+    return sel, sel
 
 
 def show_records(title, columns, rows, total_cols=(), height=None):
