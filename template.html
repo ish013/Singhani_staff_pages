@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f5f6fa;color:#1f2937}
+.wrap{max-width:1400px;margin:0 auto;padding:16px}
+.head{display:flex;align-items:center;gap:14px;padding:6px 0 14px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#1e3a5f,#2d5f8a);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}
+.h1{font-size:1.4rem;font-weight:800;color:#111827}
+.sub{font-size:.8rem;color:#6b7280;margin-top:2px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.nav button,.seg button{border:1px solid #e2e6ed;background:#fff;border-radius:10px;padding:9px 16px;font-weight:600;font-size:.85rem;color:#374151;cursor:pointer}
+.nav button.on{background:#c53030;border-color:#c53030;color:#fff}
+.seg{display:inline-flex;gap:6px;margin:0 14px 10px 0;align-items:center;flex-wrap:wrap}
+.seg span{font-size:.78rem;color:#6b7280;font-weight:600;margin-right:4px}
+.seg button{padding:6px 12px;font-size:.8rem}
+.seg button.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+.tab{display:block;margin-bottom:26px}html.js .tab{display:none;margin-bottom:0}html.js .tab.on{display:block}
+.nav a{flex:0 0 auto;border:1px solid #e2e6ed;background:#fff;border-radius:10px;padding:9px 16px;font-weight:600;font-size:.85rem;color:#374151;text-decoration:none}
+.nav a.on{background:#c53030;border-color:#c53030;color:#fff}
+body{-webkit-text-size-adjust:100%;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.tab{scroll-margin-top:60px}
+.band{background:linear-gradient(135deg,#1e3a5f,#2d5f8a);color:#fff;border-radius:14px;padding:14px 20px;margin:4px 0 14px;font-weight:700}
+.band small{display:block;font-weight:400;opacity:.8;font-size:.78rem;margin-top:3px}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.kpi{flex:1 1 150px;background:#fff;border:1px solid #e8ecf2;border-radius:14px;padding:14px 16px}
+.kpi .l{font-size:.68rem;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.kpi .v{font-family:'JetBrains Mono',Consolas,monospace;font-size:1.35rem;font-weight:700;color:#111827;margin-top:4px}
+.kpi .s{font-size:.72rem;color:#9ca3af;margin-top:3px}
+.note{background:#eff6ff;border-left:4px solid #3b82f6;border-radius:10px;padding:11px 14px;font-size:.86rem;margin:10px 0 18px;line-height:1.45}
+.note.warn{background:#fffbeb;border-color:#f59e0b}.note.risk{background:#fef2f2;border-color:#ef4444}.note.good{background:#f0fdf4;border-color:#10b981}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid #e5e7eb;margin-bottom:8px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:#1e3a5f;color:#fff;padding:7px 9px;text-align:center;font-size:11px;border:1px solid #2d4f7a;white-space:nowrap}
+td{padding:6px 9px;border:1px solid #e5e7eb;text-align:center;font-family:'JetBrains Mono',Consolas,monospace;font-size:11px;white-space:nowrap}
+td.l{text-align:left;font-family:inherit}
+tr:nth-child(even) td{background:#f8faff}
+tr:hover td{background:#fef3c7}
+tr.sun td{background:#e5e7eb}
+tr.avg td{background:#e8eef7;font-weight:700;color:#1e3a5f}
+tr.tot td{background:#1e3a5f;color:#fff;font-weight:700}
+td.red{background:#fecaca!important;color:#b91c1c;font-weight:700}
+td.yel{background:#fde68a!important;color:#92400e;font-weight:700}
+.dl{display:inline-block;text-decoration:none;border:none;background:linear-gradient(135deg,#1e3a5f,#2d5f8a);color:#fff;border-radius:9px;padding:8px 14px;font-weight:600;font-size:.8rem;cursor:pointer;margin:2px 0 18px}
+.sec{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font-weight:800;color:#111827}
+.sec hr{flex:1;border:none;border-top:2px solid #e8ecf2}
+.cap{font-size:.75rem;color:#6b7280;margin:2px 0 10px}
+select{padding:7px 10px;border-radius:8px;border:1px solid #d1d5db;font-size:.85rem}
+.foot{text-align:center;color:#9ca3af;font-size:.75rem;margin-top:26px;border-top:1px solid #e8ecf2;padding-top:12px}
+
+/* ---------- phone layout ---------- */
+.nav{position:sticky;top:0;z-index:20;background:#f5f6fa;padding:8px 0;margin:0 0 12px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:0 0 auto}
+td:first-child,th:first-child{position:sticky;left:0;z-index:2}
+td:first-child{background:#fff}
+tr:nth-child(even) td:first-child{background:#f8faff}
+tr.sun td:first-child{background:#e5e7eb}
+tr.avg td:first-child{background:#e8eef7}
+tr.tot td:first-child,th:first-child{background:#1e3a5f}
+.swipe{display:none;font-size:.72rem;color:#9ca3af;margin:-2px 0 6px}
+.cards{display:none}
+.card{background:#fff;border:1px solid #e8ecf2;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:.82rem}
+.card .top{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#111827}
+.card .pill{font-family:Consolas,monospace;font-size:.8rem;padding:2px 8px;border-radius:999px;background:#eef2f7}
+.card .pill.red{background:#fecaca;color:#b91c1c}.card .pill.yel{background:#fde68a;color:#92400e}
+.card .mid{color:#4b5563;margin-top:4px}
+.card .bot{display:flex;gap:12px;margin-top:6px;color:#6b7280;font-size:.76rem;flex-wrap:wrap}
+@media (max-width:700px){
+  .nav a{padding:9px 13px;font-size:.82rem}
+  .wrap{padding:10px}
+  .head{padding:2px 0 4px}.logo{width:36px;height:36px;font-size:18px;border-radius:10px}
+  .h1{font-size:1.05rem}.sub{font-size:.7rem}
+  .nav button{padding:9px 13px;font-size:.82rem}
+  .band{padding:11px 14px;font-size:.95rem;border-radius:12px}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{padding:10px 12px;border-radius:12px}
+  .kpi .l{font-size:.6rem}.kpi .v{font-size:1.05rem}.kpi .s{font-size:.65rem}
+  .note{font-size:.8rem;padding:10px 12px}
+  .sec{font-size:.92rem;margin:14px 0 8px}
+  table{font-size:11px} th{font-size:10px;padding:6px 7px} td{font-size:10.5px;padding:6px 7px}
+  .swipe{display:block}
+  .seg{margin:0 0 8px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg span{font-size:.68rem}.seg button{padding:5px 9px;font-size:.7rem;border-radius:8px;flex:0 0 auto}
+  .lotTable{display:none}.cards{display:block}
+  .dl{width:100%;padding:10px}
+}
+
+.note ul{margin:6px 0 0;padding-left:20px}.note li{margin:4px 0}.note .t{font-weight:800;color:#111827}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.pair .colh{font-weight:800;color:#1e3a5f;font-size:.95rem;padding:2px 2px 0}
+.pair .kpi{flex:none}
+.dye td{font-size:14px;padding:10px 12px}.dye th{font-size:12.5px;padding:9px 10px}
+.dye td:nth-child(4),.dye th:nth-child(4){border-left:3px solid #1e3a5f}
+.io td:last-child,.io th:last-child{position:sticky;right:0;z-index:2;font-weight:700}
+.io td:last-child{background:#fff;box-shadow:-2px 0 4px rgba(0,0,0,.06)}
+.io tr:nth-child(even) td:last-child{background:#f8faff}
+.io tr.sun td:last-child{background:#e5e7eb}
+.io tr.avg td:last-child{background:#e8eef7}
+.io tr.tot td:last-child,.io th:last-child{background:#10b981;color:#fff}
+@media (max-width:700px){.dye td{font-size:12.5px;padding:8px 8px}.dye th{font-size:11px}.pair{gap:8px}}
+.note li.r::marker{color:#dc2626;font-size:1.25em}.note li.g::marker{color:#16a34a;font-size:1.25em}.note li.a::marker{color:#f59e0b;font-size:1.25em}
+.note li.r b:first-child{color:#b91c1c}.note li.g b:first-child{color:#15803d}
+.seg.chips button{padding:4px 12px;font-size:.75rem;border-radius:999px;background:#fff;color:#6b7280;border:1px solid #d1d5db}
+.seg.chips button.on{background:#e8eef7;color:#1e3a5f;border-color:#1e3a5f}
+.seg.chips button.on::before{content:'✓ ';}
+@media (max-width:700px){.seg.chips button{padding:3px 10px;font-size:.7rem}}
+td.hl,th.hl{background:#fff7e6!important;color:#92400e;font-weight:700}
+th.hl{background:#b45309!important;color:#fff}
+</style>
+<style>.wrap{padding:6px 2px} .band{margin-top:0}</style>
+</head><body><div class="wrap"><div id="main"></div></div>
+<script>
+const D = __DATA__;
+const TAB = "__TAB__";
+const days = D.days;
+const short = d => d.slice(0,6);
+const isSun = d => new Date(d.replace(/-/g,' ')).getDay()===0;
+const f0 = v => (v===null||v===undefined||v==='') ? '—' : (Number(v)===0 ? '—' : Math.round(v).toLocaleString('en-IN'));
+const f1 = v => (v===null||v===undefined||isNaN(v)) ? '—' : Number(v).toLocaleString('en-IN',{minimumFractionDigits:1,maximumFractionDigits:1});
+const f2 = v => (v===null||v===undefined||v===''||Number(v)===0) ? '—' : Number(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fz = v => Math.round(Number(v)||0).toLocaleString('en-IN');
+const sum = a => a.reduce((s,x)=>s+(Number(x)||0),0);
+const $ = id => document.getElementById(id);
+let tid=0;
+function table(html){ const id='tb'+(++tid); return {id, html:`<div class="tw"><table id="${id}">${html}</table></div>`}; }
+function dlBtn(id,name){ return `<a class="dl" data-tb="${id}" download="${name}_${D.mon}.csv" href="#">⬇️ Download as Excel</a>`; }
+function csvText(tb){ return [...tb.querySelectorAll('tr')].map(tr=>[...tr.children].map(c=>{
+    let s=(c.innerText||c.textContent).replace(/—/g,'').trim(); if(/^-?[\d,]+(\.\d+)?$/.test(s)) s=s.replace(/,/g,'');
+    let span=+c.getAttribute('colspan')||1; return ['"'+s.replace(/"/g,'""')+'"',...Array(span-1).fill('""')].join(',');}).join(',')).join('\r\n'); }
+function wireDownloads(){ document.querySelectorAll('a.dl[data-tb]').forEach(a=>{ const tb=$(a.dataset.tb); if(tb) a.href='data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+csvText(tb)); }); }
+function csv(id,name){
+  const rows=[...$(id).querySelectorAll('tr')].map(tr=>[...tr.children].map(c=>{
+    let s=c.innerText.replace(/—/g,'').trim(); if(/^-?[\d,]+(\.\d+)?$/.test(s)) s=s.replace(/,/g,'');
+    let span=+c.getAttribute('colspan')||1; return ['"'+s.replace(/"/g,'""')+'"',...Array(span-1).fill('""')].join(',');}).join(','));
+  const b=new Blob(['﻿'+rows.join('\n')],{type:'text/csv'}); const a=document.createElement('a');
+  a.href=URL.createObjectURL(b); a.download=name+'_'+D.mon+'.csv'; a.click();
+}
+function band(t,s){ return `<div class="band">${t}${s?`<small>${s}</small>`:''}</div>`; }
+/* matrix: rows = dates, cols = items; avg row on top, total row at bottom, right col = daily total */
+function matrix(cols, getVal, avgVals, fmt=f0, withTotal=true, avgTot='', excl=[], hl=[]){
+  let h='<tr class="avg"><td class="l">Avg / day</td>'+avgVals.map(v=>`<td>${v}</td>`).join('')+(withTotal?`<td>${avgTot}</td>`:'')+'</tr>';
+  h+='<tr><th>Date</th>'+cols.map((c,i)=>`<th${hl.includes(i)?' class="hl"':''}>${c}</th>`).join('')+(withTotal?'<th>Total</th>':'')+'</tr>';
+  const tot=cols.map(()=>0);
+  days.forEach(d=>{ const vals=cols.map((c,i)=>getVal(d,c,i)); vals.forEach((v,i)=>tot[i]+=Number(v)||0);
+    h+=`<tr class="${isSun(d)?'sun':''}"><td class="l">${short(d)}${isSun(d)?' (Sun)':''}</td>`+vals.map((v,i)=>`<td${hl.includes(i)?' class="hl"':''}>${fmt(v)}</td>`).join('')+(withTotal?`<td><b>${fmt(sum(vals.filter((_,i)=>!excl.includes(i))))}</b></td>`:'')+'</tr>'; });
+  h+='<tr class="tot"><td class="l">Total</td>'+tot.map(v=>`<td>${fmt(v)}</td>`).join('')+(withTotal?`<td>${fmt(sum(tot.filter((_,i)=>!excl.includes(i))))}</td>`:'')+'</tr>';
+  return h;
+}
+
+
+function sec(t){ return `<div class="sec">${t}<hr></div>`; }
+const NM0=v=>v===null||v===undefined;
+const avgOf=a=>{const v=a.filter(x=>!NM0(x));return v.length?sum(v)/v.length:null;};
+
+/* ---------- PRODUCTION ---------- */
+function renderProd(){
+  const ov=D.ov, sten=[0,1,2];
+  const runDays=days.filter(d=>ov[d].lot>0);
+  const stRun=i=>days.filter(d=>ov[d].sten[i]>0);
+  const stAny=days.filter(d=>sum(ov[d].sten)>0);
+  const cols=['Lots','Weight (kg)','Stenmech (m)','Lucy (m)','Harish (m)','Stenter total (m)'];
+  const val=(d,c,i)=>i===0?ov[d].lot:i===1?ov[d].kg:i<5?ov[d].sten[i-2]:sum(ov[d].sten);
+  const avg=[runDays.length?f1(sum(runDays.map(d=>ov[d].lot))/runDays.length):'–',runDays.length?f0(sum(runDays.map(d=>ov[d].kg))/runDays.length):'–']
+     .concat(sten.map(i=>stRun(i).length?f0(sum(stRun(i).map(d=>ov[d].sten[i]))/stRun(i).length):'–'))
+     .concat([stAny.length?f0(sum(stAny.map(d=>sum(ov[d].sten)))/stAny.length):'–']);
+  const t=table(matrix(cols,val,avg,f0,false));
+  return band('Production')+'<div class="dye">'+t.html+'</div>'+dlBtn(t.id,'production');
+}
+
+/* ---------- INWARD / OUTWARD ---------- */
+function renderIO(){
+  setTimeout(()=>{
+    let U='kg',S='both';
+    function one(idx,title,name){
+      const parties=[...new Set(days.flatMap(d=>Object.keys(D.io[d]||{})))].map(p=>[p,sum(days.map(d=>((D.io[d]||{})[p]||[0,0,0,0])[idx]))]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+      if(!parties.length) return sec(title)+`<div class="note warn">Nothing entered for these dates.</div>`;
+      const g=(d,p)=>((D.io[d]||{})[p]||[0,0,0,0])[idx];
+      const avg=parties.map(p=>f1(sum(days.map(d=>g(d,p)))/days.length));
+      const grand=sum(parties.map(p=>sum(days.map(d=>g(d,p)))));
+      const t=table(matrix(parties,g,avg,U==='kg'?(v=>v?f1(v):'0'):(v=>v?f0(v):'0'),true,f1(grand/days.length)));
+      return sec(title)+'<div class="io">'+t.html+'</div>'+dlBtn(t.id,name);
+    }
+    function draw(){
+      let h='';
+      if(S!=='out') h+=one(U==='kg'?0:2,'Stock In','stock_in_'+U);
+      if(S!=='in') h+=one(U==='kg'?1:3,'Stock Out','stock_out_'+U);
+      $('ioBox').innerHTML=h; wireDownloads();
+    }
+    document.querySelectorAll('#main .seg button').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(b.dataset.u)U=b.dataset.u;if(b.dataset.s)S=b.dataset.s;draw();});
+    draw();
+  });
+  return band('Inward & Outward')+`<div class="seg"><span>Unit</span><button class="on" data-u="kg">KG</button><button data-u="m">Meter</button></div>
+    <div class="seg"><span>Show</span><button data-s="in">Inward</button><button data-s="out">Outward</button><button class="on" data-s="both">Both</button></div><div id="ioBox"></div>`;
+}
+
+/* ---------- OVERALL & ELECTRICAL ---------- */
+function renderOverall(){
+  const F=D.fac, E=D.elec;
+  Object.values(F).forEach(r=>{r.DT=(NM0(r.DA)&&NM0(r.DB))?null:(r.DA||0)+(r.DB||0);});
+  const MK=[["Boiler","BEU"],["Dyeing A","DA"],["Dyeing B","DB"],["Dyeing Total","DT"],["Thermopack","EU"],["Stenmech","SU"],["Lucy","LU"],["Harish","HU"],["Compressor","CU"],["Submersible","SuU"]];
+  const rowTot=d=>{const v=MK.filter(x=>x[1]!=='DT').map(x=>F[d][x[1]]);return v.every(NM0)?null:sum(v);};
+  const mm=table(matrix(MK.map(x=>x[0]),(d,c,i)=>F[d][MK[i][1]],MK.map(([_,k])=>f1(avgOf(days.map(d=>F[d][k])))),f0,true,f1(avgOf(days.map(rowTot))),[3],[3]));
+  const MC=[['LS (×5)','lsu'],['Energy meter','emu'],['Colony','colu'],['Solar','solu'],['Drain water','dwu']];
+  let r='<tr class="avg"><td class="l">Avg / day</td>'+MC.map(([_,k])=>`<td>${f1(avgOf(days.map(d=>(E[d]||{})[k])))}</td>`).join('')+'</tr>';
+  r+='<tr><th>Date</th>'+MC.map(c=>`<th>${c[0]}</th>`).join('')+'</tr>';
+  days.forEach(d=>{ r+=`<tr class="${isSun(d)?'sun':''}"><td class="l">${short(d)}${isSun(d)?' (Sun)':''}</td>`+MC.map(([_,k])=>`<td>${f0((E[d]||{})[k])}</td>`).join('')+'</tr>'; });
+  const et=table(r);
+  const G={
+   dye:['🎨 Dyeing Data',[['BOILER',[['HOUR','BH'],['CONV.','BC'],['%','BP'],['WATER','BW']]],['BOILER (ELECTRICAL)',[['UNIT','BEU'],['PER HOUR AVG','BEph']]],['DYEING',[['D.PROD','DP'],['LOT','DL'],['WATER','DW'],['LR','LR']]],['DYEING A (ELEC.)',[['UNIT','DA']]],['DYEING B (ELEC.)',[['UNIT','DB']]],['DYEING TOTAL (A+B)',[['UNIT','DT']]]]],
+   sten:['🧵 Stenter Data',[['THERMOPACK',[['HOUR','TH'],['CONV.','TC'],['%','TP']]],['ELECTRICAL',[['UNIT','EU'],['PER HOUR AVG','Eph']]],['STENMECH',[['HOURS','SH'],['UNIT','SU'],['D.PROD','SP'],['AVG PROD','SAP'],['PER HOUR','Sph']]],['LUCY',[['HOURS','LH'],['UNIT','LU'],['D.PROD','LP'],['AVG PROD','LAP'],['PER HOUR','Lph']]],['HARISH',[['HOURS','HH'],['UNIT','HU'],['D.PROD','HP'],['AVG PROD','HAP'],['PER HOUR','Hph']]]]],
+   cs:['🌀 Compressor & Summersible',[['COMPRESSOR',[['HOUR','CH'],['UNIT','CU'],['PER HOUR AVG','Cph']]],['SUMMERSIBLE',[['HOUR','SuH'],['UNIT','SuU'],['PER HOUR AVG','Suph']]]]]};
+  const AVGK=new Set(['BP','LR','TP','SAP','LAP','HAP','BEph','Eph','Sph','Lph','Hph','Cph','Suph']);
+  const fmt=(k,v)=>NM0(v)?'—':(AVGK.has(k)||k.endsWith('H')||k==='BC'||k==='TC'?f2(v):f0(v));
+  setTimeout(()=>{
+    let sel=new Set(['dye','sten','cs']);
+    function draw(){
+      let h='';
+      Object.entries(G).filter(([k])=>sel.has(k)).forEach(([k,[title,blocks]])=>{
+        const cols=blocks.flatMap(b=>b[1]);
+        let r='<tr><th>DAY</th>'+blocks.map(b=>`<th colspan="${b[1].length}">${b[0]}</th>`).join('')+'</tr><tr><th></th>'+cols.map(c=>`<th>${c[0]}</th>`).join('')+'</tr>';
+        days.forEach(d=>{ r+=`<tr class="${isSun(d)?'sun':''}"><td><b>${+d.slice(0,2)}</b></td>`+cols.map(c=>`<td>${fmt(c[1],F[d][c[1]])}</td>`).join('')+'</tr>'; });
+        r+='<tr class="tot"><td>TOTAL</td>'+cols.map(c=>{const v=days.map(d=>F[d][c[1]]).filter(x=>x);return `<td>${AVGK.has(c[1])?f2(v.length?sum(v)/v.length:0):fmt(c[1],sum(v))}</td>`;}).join('')+'</tr>';
+        const t=table(r); h+=sec(title)+t.html+dlBtn(t.id,k+'_data');
+      });
+      $('facBox').innerHTML=h||'<div class="note">Select at least one table above.</div>'; wireDownloads();
+    }
+    document.querySelectorAll('#main .seg.chips button').forEach(b=>b.onclick=()=>{b.classList.toggle('on');sel.has(b.dataset.g)?sel.delete(b.dataset.g):sel.add(b.dataset.g);draw();});
+    draw();
+  });
+  return band('Overall & Electrical')+
+   sec('⚡ Machine-wise units')+'<div class="io">'+mm.html+'</div>'+dlBtn(mm.id,'machine_units')+
+   sec('🔌 Main meters')+et.html+dlBtn(et.id,'main_meters')+
+   `<div class="seg chips"><span>Show</span>${Object.entries(G).map(([k])=>`<button class="on" data-g="${k}">${({dye:'Dyeing',sten:'Stenter',cs:'Comp. & Sub.'})[k]}</button>`).join('')}</div><div id="facBox"></div>`;
+}
+
+/* ---------- DYE & CHEM COST ---------- */
+function renderCost(){
+  setTimeout(()=>{
+    let flt='all';
+    function draw(){
+      const dsel=$('lotDate').value;
+      let L=D.lots.filter(x=>(!dsel||x.d===dsel)&&(flt==='all'||(flt==='flag'&&x.ckg>7)||(flt==='nocost'&&x.cost<=0)));
+      let r='<tr><th>#</th><th>Date</th><th>Lot No</th><th>M.No.</th><th>Party</th><th>Quality</th><th>Shade</th><th>Business Type</th><th>Mtrs</th><th>Weight</th><th>Dye ₹</th><th>Chem ₹</th><th>Total ₹</th><th>₹/kg</th></tr>';
+      L.forEach((x,i)=>{ const c=x.ckg>10?'red':(x.ckg>7?'yel':'');
+        r+=`<tr><td>${i+1}</td><td>${short(x.d)}</td><td>${x.lot}</td><td>${x.m}</td><td class="l">${x.party}</td><td class="l">${x.q}</td><td class="l">${x.sh}</td><td class="l">${x.bt}</td><td>${f0(x.mt)}</td><td>${f0(x.wt)}</td><td>${f2(x.dye)}</td><td>${f2(x.chem)}</td><td>${f2(x.cost)}</td><td class="${c}">${x.cost>0?x.ckg.toFixed(2):'no cost'}</td></tr>`;});
+      r+=`<tr class="tot"><td colspan="8" class="l">Total (${L.length} lots)</td><td>${f0(sum(L.map(x=>x.mt)))}</td><td>${f0(sum(L.map(x=>x.wt)))}</td><td>${f2(sum(L.map(x=>x.dye)))}</td><td>${f2(sum(L.map(x=>x.chem)))}</td><td>${f2(sum(L.map(x=>x.cost)))}</td><td></td></tr>`;
+      const t=table(r);
+      const cards=L.map(x=>{const c=x.ckg>10?'red':(x.ckg>7?'yel':'');return `<div class="card"><div class="top"><span>${x.lot} · ${x.m}</span><span class="pill ${c}">${x.cost>0?'₹'+x.ckg.toFixed(2)+'/kg':'no cost'}</span></div>
+        <div class="mid">${x.party} · ${x.q} · ${x.sh}</div><div class="bot"><span>${short(x.d)}</span><span>${f0(x.wt)} kg</span><span>${f0(x.mt)} m</span><span>Dye ₹${f2(x.dye)}</span><span>Chem ₹${f2(x.chem)}</span></div></div>`;}).join('');
+      $('lotBox').innerHTML=`<div class="lotTable">${t.html}</div><div class="cards"><div class="cap">${L.length} lots · ${f0(sum(L.map(x=>x.wt)))} kg · Total cost ₹${f2(sum(L.map(x=>x.cost)))}</div>${cards}</div>`+dlBtn(t.id,'dye_chem_cost');
+      wireDownloads();
+    }
+    $('lotDate').onchange=draw;
+    document.querySelectorAll('#main .seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#main .seg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');flt=b.dataset.f;draw();});
+    draw();
+  });
+  return band('Dye & Chem Cost')+`<div class="seg"><span>Date</span><select id="lotDate"><option value="">All dates</option>${days.slice().reverse().map(d=>`<option${d===days[days.length-1]?' selected':''}>${d}</option>`).join('')}</select></div>
+     <div class="seg"><span>Show</span><button class="on" data-f="all">All lots</button><button data-f="flag">Cost above ₹7/kg</button><button data-f="nocost">No cost entered</button></div><div id="lotBox"></div>`;
+}
+
+$('main').innerHTML=({prod:renderProd,io:renderIO,overall:renderOverall,cost:renderCost})[TAB]();
+setTimeout(wireDownloads,50);
+</script></body></html>
